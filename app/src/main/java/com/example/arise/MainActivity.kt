@@ -60,10 +60,33 @@ class MainActivity : ComponentActivity() {
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
             fusedClient.lastLocation.addOnSuccessListener { location ->
-                location?.let {
-                    viewModel.fetchWeather(it.latitude, it.longitude)
+                android.util.Log.d("WEATHER_DEBUG", "Location result: $location")
+
+                if (location != null) {
+                    android.util.Log.d("WEATHER_DEBUG", "Got location: ${location.latitude}, ${location.longitude}")
+                    viewModel.fetchWeather(location.latitude, location.longitude)
+                } else {
+                    android.util.Log.d("WEATHER_DEBUG", "lastLocation is null, requesting fresh location...")
+
+                    val locationRequest = com.google.android.gms.location.LocationRequest.Builder(
+                        com.google.android.gms.location.Priority.PRIORITY_BALANCED_POWER_ACCURACY,
+                        10000L
+                    ).setMaxUpdates(1).build()
+
+                    val callback = object : com.google.android.gms.location.LocationCallback() {
+                        override fun onLocationResult(result: com.google.android.gms.location.LocationResult) {
+                            android.util.Log.d("WEATHER_DEBUG", "Fresh location result: ${result.lastLocation}")
+                            result.lastLocation?.let {
+                                viewModel.fetchWeather(it.latitude, it.longitude)
+                            }
+                            fusedClient.removeLocationUpdates(this)
+                        }
+                    }
+                    fusedClient.requestLocationUpdates(locationRequest, callback, mainLooper)
                 }
             }
+        } else {
+            android.util.Log.d("WEATHER_DEBUG", "Location permission NOT granted")
         }
     }
 
