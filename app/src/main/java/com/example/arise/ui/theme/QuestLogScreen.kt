@@ -23,7 +23,8 @@ import com.example.arise.ui.theme.*
 fun QuestLogScreen(
     quests: List<Quest>,
     progress: PlayerProgress,
-    onQuestToggle: (Quest) -> Unit
+    onQuestToggle: (Quest) -> Unit,
+    weatherData: WeatherData?
 ) {
     Column(
         modifier = Modifier
