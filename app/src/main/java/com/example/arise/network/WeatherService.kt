@@ -46,6 +46,7 @@ object WeatherService {
         }
     }
 
+
     fun getWeatherIcon(code: Int): String {
         return when (code) {
             0 -> "☀️"           // Clear sky
