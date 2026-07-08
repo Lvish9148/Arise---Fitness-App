@@ -59,6 +59,8 @@ class MainActivity : ComponentActivity() {
                 this, android.Manifest.permission.ACCESS_FINE_LOCATION
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
+            android.util.Log.d("WEATHER_DEBUG", "Permission granted, fetching location...")
+
             fusedClient.lastLocation.addOnSuccessListener { location ->
                 android.util.Log.d("WEATHER_DEBUG", "Location result: $location")
 
