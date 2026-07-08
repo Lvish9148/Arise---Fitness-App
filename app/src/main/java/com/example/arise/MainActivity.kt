@@ -43,6 +43,28 @@ class MainActivity : ComponentActivity() {
             NotificationScheduler.scheduleDailyReminder(this)
         }
     }
+    private val locationPermissionLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) fetchWeatherForCurrentLocation()
+    }
+
+    private fun fetchWeatherForCurrentLocation() {
+        val fusedClient = com.google.android.gms.location.LocationServices
+            .getFusedLocationProviderClient(this)
+
+        if (androidx.core.content.ContextCompat.checkSelfPermission(
+                this, android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            fusedClient.lastLocation.addOnSuccessListener { location ->
+                location?.let {
+                    viewModel.fetchWeather(it.latitude, it.longitude)
+                }
+            }
+        }
+    }
+
 
     private val viewModel: MainViewModel by viewModels()
 
