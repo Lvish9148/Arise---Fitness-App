@@ -219,9 +219,8 @@ class MainActivity : ComponentActivity() {
                                             0 -> QuestLogScreen(
                                                 quests = quests,
                                                 progress = progress,
-                                                onQuestToggle = { quest ->
-                                                    viewModel.toggleQuest(quest)
-                                                }
+                                                onQuestToggle = { quest -> viewModel.toggleQuest(quest) },
+                                                weatherData = viewModel.weatherData.value
                                             )
                                             1 -> StatsScreen(
                                                 stats = stats,
