@@ -85,25 +85,46 @@ fun QuestLogScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            WeatherService.getWeatherIcon(weather.weatherCode),
-                            fontSize = 32.sp
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
+                    if (weatherData != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                "${weather.temperature}°C",
-                                color = SystemLavender,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = OrbitronFamily
+                                WeatherService.getWeatherIcon(weatherData.weatherCode),
+                                fontSize = 32.sp
                             )
-                            Text(
-                                WeatherService.getWeatherDescription(weather.weatherCode),
-                                color = SystemTextDim,
-                                fontSize = 12.sp
-                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    "${weatherData.temperature}°C",
+                                    color = SystemLavender,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = OrbitronFamily
+                                )
+                                Text(
+                                    WeatherService.getWeatherDescription(weatherData.weatherCode),
+                                    color = SystemTextDim,
+                                    fontSize = 12.sp
+                                )
+                            }
+                        }
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("🌡️", fontSize = 32.sp)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    "SCANNING...",
+                                    color = SystemTextDim,
+                                    fontSize = 14.sp,
+                                    fontFamily = OrbitronFamily,
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    "Fetching field conditions",
+                                    color = SystemTextDim.copy(alpha = 0.6f),
+                                    fontSize = 12.sp
+                                )
+                            }
                         }
                     }
                     Text(
