@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.arise.data.*
 import com.example.arise.logic.*
 import com.example.arise.model.*
+import com.example.arise.network.WeatherData
+import com.example.arise.network.WeatherService
 import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
