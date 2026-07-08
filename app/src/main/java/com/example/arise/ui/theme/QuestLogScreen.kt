@@ -15,6 +15,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.arise.model.Quest
 import com.example.arise.logic.PlayerProgress
+import com.example.arise.network.WeatherData
+import com.example.arise.network.WeatherService
 import com.example.arise.ui.theme.*
 
 @Composable
