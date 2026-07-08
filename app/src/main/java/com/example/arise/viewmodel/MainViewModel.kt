@@ -44,6 +44,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         loadMonthlyXP()
     }
 
+    // Weather data
+    var weatherData = mutableStateOf<WeatherData?>(null)
+
+    fun fetchWeather(lat: Double, lon: Double) {
+        viewModelScope.launch {
+            weatherData.value = WeatherService.getWeather(lat, lon)
+        }
+    }
+
     private fun loadData() {
         viewModelScope.launch {
             val profile = dao.getUserProfile()
