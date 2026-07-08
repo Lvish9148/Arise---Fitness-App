@@ -67,6 +67,53 @@ fun QuestLogScreen(
                 }
             }
         }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        weatherData?.let { weather ->
+            SystemCard(
+                modifier = Modifier.fillMaxWidth(),
+                glowColor = SystemCyan,
+                cornerRadius = 12
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            WeatherService.getWeatherIcon(weather.weatherCode),
+                            fontSize = 32.sp
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                "${weather.temperature}°C",
+                                color = SystemLavender,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = OrbitronFamily
+                            )
+                            Text(
+                                WeatherService.getWeatherDescription(weather.weatherCode),
+                                color = SystemTextDim,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+                    Text(
+                        "FIELD\nCONDITIONS",
+                        color = SystemTextDim,
+                        fontSize = 10.sp,
+                        fontFamily = OrbitronFamily,
+                        letterSpacing = 1.sp,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.End
+                    )
+                }
+            }
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
