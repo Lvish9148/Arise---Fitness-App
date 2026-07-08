@@ -32,6 +32,8 @@ import com.example.arise.ui.theme.SystemCyan
 import android.os.Build
 import com.example.arise.notification.NotificationScheduler
 import com.example.arise.ui.theme.PenaltyPopup
+import androidx.core.content.ContextCompat
+import com.example.arise.network.WeatherData
 
 
 class MainActivity : ComponentActivity() {
