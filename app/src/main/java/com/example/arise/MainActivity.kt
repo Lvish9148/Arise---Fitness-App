@@ -81,6 +81,14 @@ class MainActivity : ComponentActivity() {
         } else {
             NotificationScheduler.scheduleDailyReminder(this)
         }
+        
+        // Request location for weather
+        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            fetchWeatherForCurrentLocation()
+        } else {
+            locationPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+        }
 
         setContent {
             AriseTheme {
